@@ -1,6 +1,3 @@
-# Canonical theme (still needed for Furo theme and custom templates)
-canonical-sphinx~=0.6
-
 # Extensions previously auto-loaded by canonical-sphinx
 myst-parser~=4.0    # v5.0.0 causes version conflicts
 sphinx-autobuild
@@ -32,3 +29,11 @@ sphinx-new-tab-link
 # Vale dependencies
 rst2html
 vale
+
+# Ulwazi dependencies
+sphinx
+build
+canonical-sphinx-config @ git+https://github.com/Canonical/canonical-sphinx-config.git@main
+sphinx-basic-ng
+beautifulsoup4
+ulwazi

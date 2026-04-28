@@ -27,23 +27,42 @@ import yaml
 project = "Charmed MongoDB"
 author = "Canonical Ltd."
 
-# The year in the copyright statement defaults to the current year, so
-# individual document versions show when they were built.
-# TODO: If the date must be a range, like in a software license, replace 
-# 2026 with the starting year of development and use:
-#
-# copyright = f"2026-{datetime.date.today().year}"
-
-copyright = f"{datetime.date.today().year}"
 
 # Sidebar documentation title; best kept reasonably short
 #
 # TODO: To include a version number, add it here (hardcoded or automated).
-#
+# version = "beta"
+
+
 # TODO: To disable the title, set to an empty string.
 
-html_title = project + " 8" + " documentation"
+html_title = project + " documentation"
 
+
+# Copyright string; shown at the bottom of the page
+#
+# Now, the starter pack uses CC-BY-SA as the license
+# and the current year as the copyright year.
+#
+# TODO: If your docs need another license, specify it instead of 'CC-BY-SA'.
+#
+# TODO: If your documentation is a part of the code repository of your project,
+#       it inherits the code license instead; specify it instead of 'CC-BY-SA'.
+#
+# NOTE: For static works, it is common to provide the first publication year.
+#       Another option is to provide both the first year of publication
+#       and the current year, especially for docs that frequently change,
+#       e.g. 2022–2023 (note the en-dash).
+#
+#       A way to check a repo's creation date is to get a classic GitHub token
+#       with 'repo' permissions; see https://github.com/settings/tokens
+#       Next, use 'curl' and 'jq' to extract the date from the API's output:
+#
+#       curl -H 'Authorization: token <TOKEN>' \
+#         -H 'Accept: application/vnd.github.v3.raw' \
+#         https://api.github.com/repos/canonical/<REPO> | jq '.created_at'
+
+copyright = f"{datetime.date.today().year}"
 
 # Documentation website URL
 #
@@ -73,33 +92,63 @@ ogp_image = "https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg
 
 # TODO: To customise the favicon, uncomment and update as needed.
 
-# html_favicon = '.sphinx/_static/favicon.png'
+# html_favicon = ".sphinx/_static/favicon.png"
 
 
 # Dictionary of values to pass into the Sphinx context for all pages:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
 
+# TODO: Adjust to point to the repository where your documentation source files
+# are stored.
+
+github_repo = "https://github.com/canonical/mongo-single-kernel-library"
+
+# TODO: Select the default syntax for docs source files.
+# This is for a fallback view/edit source code buttons.
+
+default_source_extension = ".md"
+
+# TODO: Change to your product website URL,
+#       dropping the 'https://' prefix, e.g. 'ubuntu.com/lxd'.
+#       If there is no such website - set to '/' or remove the {{ product_page }}
+#       link from the page header template.
+
+product_page = "canonical.com/data/mongodb"
+
 html_context = {
     # Product page URL; can be different from product docs URL
-    #
-    # TODO: Change to your product website URL,
-    #       dropping the 'https://' prefix, e.g. 'ubuntu.com/lxd'.
     #
     # TODO: If there's no such website,
     #       remove the {{ product_page }} link from the page header template
     #       (usually .sphinx/_templates/header.html; also, see README.rst).
-    "product_page": "canonical.com/data/mongodb",
+    "product_page": product_page,
     # Product tag image; the orange part of your logo, shown in the page header
     #
     # TODO: To add a tag image, uncomment and update as needed.
     # 'product_tag': '_static/tag.png',
+    # 
+    # Inherit project name
+    "project": project, 
+    # Inherit the author value
+    "author": author,
+    # Licensing information
+    # 
+    # TODO: Change your product's license name and a link to its file.
+    # For the name, we recommend using the standard shorthand identifier from
+    # https://spdx.org/licenses
+    # For the URL, link directly to the product's license statement, typically found on
+    # the product's home page or in its GitHub project.
+    "license": {
+        "name": "LGPL-3.0-only",
+        "url": github_repo + "/blob/8/edge/LICENSE",
+    },
     # Your Discourse instance URL
     #
     # TODO: Change to your Discourse instance URL or leave empty.
     #
     # NOTE: If set, adding ':discourse: 123' to an .rst file
     #       will add a link to Discourse topic 123 at the bottom of the page.
-    "discourse": "https://discourse.charmhub.io",
+    "discourse": "https://discourse.canonical.io",
     # Your Mattermost channel URL
     #
     # TODO: Change to your Mattermost channel URL or leave empty.
@@ -114,53 +163,57 @@ html_context = {
     #
     # NOTE: If set, links for viewing the documentation source files
     #       and creating GitHub issues are added at the bottom of each page.
-    "github_url": "ttps://github.com/canonical/mongo-single-kernel-library",
+    "github_url": github_repo,
     # Docs branch in the repo; used in links for viewing the source files
     #
     # TODO: To customise the branch, uncomment and update as needed.
-    'repo_default_branch': '8/edge',
+    "repo_default_branch": "8/edge",
     # Docs location in the repo; used in links for viewing the source files
     #
-
-
     # TODO: To customise the directory, uncomment and update as needed.
     "repo_folder": "/docs/",
     # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
     # Valid options: none, prev, next, both
     # "sequential_nav": "both",
     # TODO: To enable listing contributors on individual pages, set to True
-    "display_contributors": True,
+    "display_contributors": False,
 
     # Required for feedback button    
-    'github_issues': 'enabled',
+    "feedback": True,
+    "github_issues": "enabled",
+    "default_source_extension": default_source_extension,
+    "default_edit_url": github_repo + "/edit/8/edge/docs/index" + default_source_extension,
+    "default_view_url": github_repo + "/blob/8/edge/docs/index" + default_source_extension,
 
-    # Inherit the author value
-    "author": author,
+    # Horizontal Nav Menu
+    "company": "Canonical",
+    # "link1_URL": "https://canonical-starter-pack.readthedocs-hosted.com/",
+    # "link1_name": "First optional link",
+    # "link2_URL": "https://canonical-starter-pack.readthedocs-hosted.com/",
+    # "link2_name": "Second optional link",
 
-    # The starter pack uses CC-BY-SA as the license
-    #
-    # TODO: If your docs need another license, specify it instead of 'CC-BY-SA'.
-    # For the name, we recommend using the standard shorthand identifier from
-    # https://spdx.org/licenses
-    #
-    # For the URL, link directly to the license statement, typically found on
-    # the product's home page or in its GitHub project.
-    #
-    # TODO: If your documentation is a part of the code repository of your project,
-    #       it inherits the code license instead; specify it instead of 'CC-BY-SA'.
+    # Canonical Product menu
+    # Uncomment if you need a product menu added on the top of every page
+    # "add_product_menu": True,
+    
+    # Main Horizontal menu
+    # "is_docs": False, # Purpose unknown
+    "logo_link_URL": "https://documentation.ubuntu.com",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+    "logo_title": "Canonical",
 
-    "license": {
-        "name": "Apache License 2.0",
-        "url": "https://github.com/canonical/mongo-single-kernel-library/blob/8/edge/LICENSE",
-    },
+    # TODO: Customize the footer.
+    "footer": {
+        # Whether to add the product name as the first entry.
+        "product": True,
+        # Whether to add the license as the second entry.
+        "license": True,
+        # List your footer entries. Accepts HTML tags.
+        "entries": [
+            '<a class="js-revoke-cookie-manager" href="#tracker-settings">Manage your tracker settings</a>',
+        ]
+    }
 }
-
-# html_extra_path = []
-
-# Allow opt-in build of the OpenAPI "Hello" example so docs stay clean by default.
-# if os.getenv("OPENAPI", ""):
-#     tags.add("openapi")
-#     html_extra_path.append("how-to/assets/openapi.yaml")
 
 # TODO: To enable the edit button on pages, uncomment and change the link to a
 # public repository on GitHub or Launchpad. Any of the following link domains
@@ -169,9 +222,9 @@ html_context = {
 # - https://launchpad.net/example
 # - https://git.launchpad.net/example
 #
-html_theme_options = {
-'source_edit_link': 'https://github.com/canonical/mongo-single-kernel-library',
-}
+# html_theme_options = {
+# 'source_edit_link': 'https://github.com/canonical/sphinx-docs-starter-pack',
+# }
 
 # Project slug; see https://meta.discourse.org/t/what-is-category-slug/87897
 #
@@ -180,38 +233,36 @@ html_theme_options = {
 
 # slug = ''
 
+# Limit the number of levels for Table of contents
+localtoc_max_depth = 3
+
 #######################
 # Sitemap configuration: https://sphinx-sitemap.readthedocs.io/
 #######################
 
-# Use RTD canonical URL to ensure duplicate pages have a specific canonical URL
+# Base URL of RTD hosted project
 
-html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "/")
+html_baseurl = "https://canonical-charmed-mongodb.readthedocs-hosted.com/"
 
-# sphinx-sitemap uses html_baseurl to generate the full URL for each page:
+# URL scheme. Add language and version scheme elements.
+# When configured with RTD variables, check for RTD environment so manual runs succeed:
 
-sitemap_url_scheme = '{link}'
+if "READTHEDOCS_VERSION" in os.environ:
+    version = os.environ["READTHEDOCS_VERSION"]
+    sitemap_url_scheme = "{version}{link}"
+else:
+    sitemap_url_scheme = "MANUAL/{link}"
 
 # Include `lastmod` dates in the sitemap:
 
 sitemap_show_lastmod = True
 
-# Exclude generated pages from the sitemap:
+#######################
+# Template and asset locations
+#######################
 
-sitemap_excludes = [
-    '404/',
-    'genindex/',
-    'search/',
-]
-
-# TODO: Add more pages to sitemap_excludes if needed. Wildcards are supported.
-#       For example, to exclude module pages generated by autodoc, add '_modules/*'.
-
-################################
-# Template and asset locations #
-################################
-
-# html_static_path = ["_static"]
+html_theme = "ulwazi"
+html_static_path = ["_static"]
 templates_path = ["_templates"]
 
 
@@ -219,17 +270,19 @@ templates_path = ["_templates"]
 # Redirects #
 #############
 
-# Add redirects to the 'redirects.txt' file
-# https://sphinxext-rediraffe.readthedocs.io/en/latest/
+# To set up redirects: https://documatt.gitlab.io/sphinx-reredirects/usage.html
+# For example: 'explanation/old-name.html': '../how-to/prettify.html',
 
 # To set up redirects in the Read the Docs project dashboard:
 # https://docs.readthedocs.io/en/stable/guides/redirects.html
+
+# NOTE: If undefined, set to None, or empty,
+#       the sphinx_reredirects extension will be disabled.
 
 rediraffe_redirects = "redirects.txt"
 
 # Strips '/index.html' from destination URLs when building with 'dirhtml'
 rediraffe_dir_only = True
-
 
 ###########################
 # Link checker exceptions #
@@ -246,7 +299,6 @@ linkcheck_ignore = [
     "https://developer.hashicorp.com/*",
     "https://launchpad.net/soss/*"
     ]
-
 
 # A regex list of URLs where anchors are ignored by 'make linkcheck'
 
@@ -266,43 +318,66 @@ linkcheck_retries = 3
 # NOTE: By default, the following MyST extensions are enabled:
 #       substitution, deflist, linkify
 
-# myst_enable_extensions = set()
+myst_enable_extensions = {
+    "colon_fence",
+    "deflist",
+    "substitution",
+    "tasklist"
+}
 
 
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
 
 # NOTE: The canonical_sphinx extension is required for the starter pack.
+#       It automatically enables the following extensions:
+#       - custom-rst-roles
+#       - myst_parser
+#       - notfound.extension
+#       - related-links
+#       - sphinx_copybutton
+#       - sphinx_design
+#       - sphinx_reredirects
+#       - sphinx_tabs.tabs
+#       - sphinxcontrib.jquery
+#       - sphinxext.opengraph
+#       - terminal-output
+#       - youtube-links
 
 extensions = [
-    "canonical_sphinx",
-    "notfound.extension",
+    "sphinx_terminal",
+    "sphinxcontrib.cairosvgconverter",
+    "sphinx_last_updated_by_git",
+    "sphinx.ext.intersphinx",
+    "sphinx_sitemap",
+    "ulwazi",
+    "sphinx_modern_pdf_style",
+    "canonical_sphinx_config",
+    "myst_parser",
+    "sphinxcontrib.jquery",
+    "sphinx_tabs.tabs",
     "sphinx_design",
+    "notfound.extension",
     "sphinx_rerediraffe",
     "sphinx_reredirects",
-    "sphinx_tabs.tabs",
-    "sphinxcontrib.jquery",
     "sphinxext.opengraph",
     "sphinx_config_options",
     "sphinx_contributor_listing",
     "sphinx_filtered_toctree",
     "sphinx_related_links",
     "sphinx_roles",
-    "sphinx_terminal",
     "sphinx_ubuntu_images",
     "sphinx_youtube_links",
-    "sphinxcontrib.cairosvgconverter",
-    "sphinx_last_updated_by_git",
-    "sphinx.ext.intersphinx",
-    "sphinx_sitemap",
     "sphinx_new_tab_link"
 ]
-
-new_tab_link_show_external_link_icon = True
 
 # Excludes files or directories from processing
 
 exclude_patterns = [
+    "doc-cheat-sheet*",
+    "_build", 
+    "Thumbs.db", 
+    ".DS_Store",
     ".venv*",
 ]
 
@@ -319,6 +394,11 @@ html_js_files = [
     "https://assets.ubuntu.com/v1/287a5e8f-bundle.js",
 ]
 
+# Syntax highlighting settings
+
+highlight_language = "none" # default
+pygments_style = "autumn" # see https://pygments.org/styles for more
+pygments_dark_style = "github-dark" # see https://pygments.org/styles for more
 
 # Specifies a reST snippet to be appended to each .rst file
 
@@ -365,16 +445,18 @@ rst_prolog = """
 # Workaround for https://github.com/canonical/canonical-sphinx/issues/34
 
 if "discourse_prefix" not in html_context and "discourse" in html_context:
-    html_context["discourse_prefix"] = f"{html_context['discourse']}/t/"
+    html_context["discourse_prefix"] = html_context["discourse"] + "/t/"
 
 # Workaround for substitutions.yaml
 
-if os.path.exists('./reuse/substitutions.yaml'):
-    with open('./reuse/substitutions.yaml', 'r') as fd:
+if os.path.exists("./reuse/substitutions.yaml"):
+    with open("./reuse/substitutions.yaml", "r") as fd:
         myst_substitutions = yaml.safe_load(fd.read())
 
 # Add configuration for intersphinx mapping
-# Map only the Sphinx documentation sets that you need to link to from your docs set.
-# intersphinx_mapping = {
-#     'sphinxcontrib-mermaid': ('https://sphinxcontrib-mermaid-demo.readthedocs.io/en/latest', None)
-# }
+
+# intersphinx_mapping = {}
+
+# PDF
+
+# set_modern_pdf_config = True
