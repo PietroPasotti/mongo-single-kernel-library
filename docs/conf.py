@@ -187,8 +187,8 @@ html_context = {
 
     # Horizontal Nav Menu
     "company": "Canonical",
-    # "link1_URL": "https://canonical-starter-pack.readthedocs-hosted.com/",
-    # "link1_name": "First optional link",
+    "link1_URL": "https://canonical-starter-pack.readthedocs-hosted.com/",
+    "link1_name": "First optional link",
     # "link2_URL": "https://canonical-starter-pack.readthedocs-hosted.com/",
     # "link2_name": "Second optional link",
 
@@ -351,7 +351,7 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
     "ulwazi",
-    "sphinx_modern_pdf_style",
+    # "sphinx_modern_pdf_style",
     "canonical_sphinx_config",
     "myst_parser",
     "sphinxcontrib.jquery",
