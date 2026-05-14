@@ -26,6 +26,7 @@ import logging
 from typing import ClassVar, Generic, TypeVar
 
 import ops.log
+from charmlibs.interfaces.service_mesh import ServiceMeshConsumer, UnitPolicy
 from data_platform_helpers.advanced_statuses.handler import StatusHandler
 from data_platform_helpers.advanced_statuses.models import StatusObject
 from data_platform_helpers.advanced_statuses.protocol import ManagerStatusProtocol
@@ -93,10 +94,52 @@ class AbstractMongoCharm(ManagerStatusProtocol, Generic[T, U], CharmBase):
         # implements the handlers for all lifecycle and peer relation events.
         self.lifecycle = LifecycleEventsHandler(self.operator, self.peer_rel_name)
 
+        # Service mesh integration (K8s only)
+        if self.substrate == Substrates.K8S:
+            self._setup_service_mesh()
+
         # Status manager stores the operator locally
         # Added after the lifecycle so that the update-status of the operator
         # runs before the one of the status handler.
         self.status_handler = StatusHandler(self, self, *self.operator.components)
+
+    def _setup_service_mesh(self):
+        """Set up service mesh integration for K8s charms only."""
+        self.mesh = ServiceMeshConsumer(
+            self,
+            policies=[
+                # Prometheus metrics scraping
+                UnitPolicy(
+                    relation="self-metrics-endpoint",
+                    ports=[9216],
+                ),
+                # Client database connections
+                UnitPolicy(
+                    relation="database",
+                    ports=[27017],
+                ),
+                # Replica set peer communication
+                UnitPolicy(
+                    relation="database-peers",
+                    ports=[27017],
+                ),
+                # Config server for sharded clusters
+                UnitPolicy(
+                    relation="config-server",
+                    ports=[27017, 27018],
+                ),
+                # Mongos cluster access
+                UnitPolicy(
+                    relation="cluster",
+                    ports=[27017, 27018],
+                ),
+                # Vault integration for encryption at rest
+                UnitPolicy(
+                    relation="vault-kv",
+                    ports=[8200],
+                ),
+            ],
+        )
 
     @property
     def parsed_config(self) -> T:

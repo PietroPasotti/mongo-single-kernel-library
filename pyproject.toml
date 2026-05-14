@@ -46,6 +46,7 @@ dependencies = [
     "python-hcl2",
     "charmlibs-rollingops (>=1.0.0,<2.0.0)",
     "shortuuid (>=1.0.13,<2.0.0)",
+    "charmlibs-interfaces-service-mesh",  # service_mesh
 ]
 
 [project.urls]
@@ -89,6 +90,7 @@ pydantic = "~2.12.5"
 pydantic-settings = "*"
 pymongo = "*"
 cosl = "*"  # loki_push_api
+charmlibs-interfaces-service-mesh = "*"  # service_mesh
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.0.1"
